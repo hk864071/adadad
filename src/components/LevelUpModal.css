@@ -1,0 +1,328 @@
+.level-up-modal {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 10, 18, 0.98) 0%, rgba(26, 26, 46, 0.98) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    overflow: hidden;
+}
+
+/* Particles */
+.particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.level-particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--gold-primary);
+    border-radius: 50%;
+    animation: riseParticle 4s ease-out infinite;
+}
+
+.level-particle:nth-child(even) {
+    background: var(--purple-primary);
+    width: 4px;
+    height: 4px;
+}
+
+.level-particle:nth-child(3n) {
+    background: #fff;
+    width: 3px;
+    height: 3px;
+}
+
+@keyframes riseParticle {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Modal Content */
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+    padding: var(--space-xl);
+    max-width: 400px;
+    width: 100%;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 0.5s ease-out;
+}
+
+.modal-content.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Header */
+.modal-header {
+    position: absolute;
+    top: var(--space-lg);
+    right: var(--space-lg);
+}
+
+.streak-display {
+    padding: var(--space-xs) var(--space-md);
+    background: rgba(251, 191, 36, 0.15);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    color: var(--gold-primary);
+}
+
+/* Level Up Banner */
+.level-up-banner {
+    text-align: center;
+    animation: bannerEntry 0.6s ease-out 0.2s both;
+}
+
+@keyframes bannerEntry {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.level-up-text {
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(180deg, #fff 0%, var(--gold-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 60px var(--gold-glow);
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-md);
+}
+
+.stage-transition {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    font-size: var(--text-lg);
+}
+
+.old-stage {
+    color: var(--text-muted);
+}
+
+.arrow {
+    color: var(--gold-primary);
+    animation: arrowPulse 1s ease-in-out infinite;
+}
+
+@keyframes arrowPulse {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+}
+
+.new-stage {
+    color: var(--gold-primary);
+    font-weight: 600;
+}
+
+/* Avatar Display */
+.modal-avatar {
+    position: relative;
+    animation: avatarEntry 0.8s ease-out 0.4s both;
+}
+
+@keyframes avatarEntry {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.avatar-glow-effect {
+    position: absolute;
+    inset: -30px;
+    background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+    animation: avatarGlow 2s ease-in-out infinite;
+}
+
+@keyframes avatarGlow {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+.evolved-avatar {
+    width: 180px;
+    height: 180px;
+    border-radius: var(--radius-xl);
+    object-fit: cover;
+    border: 3px solid var(--gold-primary);
+    position: relative;
+    z-index: 1;
+}
+
+.level-badge {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--space-xs) var(--space-lg);
+    background: var(--gradient-purple);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: white;
+    z-index: 2;
+}
+
+/* Rewards Section */
+.rewards-section {
+    width: 100%;
+    animation: rewardsEntry 0.6s ease-out 0.6s both;
+}
+
+@keyframes rewardsEntry {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rewards-section h3 {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: var(--space-md);
+    letter-spacing: 0.1em;
+}
+
+.rewards-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.reward-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md);
+}
+
+.reward-icon {
+    font-size: 1.5rem;
+    width: 48px;
+    height: 48px;
+    background: rgba(251, 191, 36, 0.15);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reward-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.reward-name {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.new-badge {
+    font-size: var(--text-xs);
+    padding: 2px 6px;
+    background: var(--green-primary);
+    color: white;
+    border-radius: var(--radius-sm);
+}
+
+.reward-desc {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+/* Continue Button */
+.continue-btn {
+    width: 100%;
+    padding: var(--space-lg);
+    font-size: var(--text-lg);
+    animation: buttonEntry 0.6s ease-out 0.8s both;
+}
+
+@keyframes buttonEntry {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.continue-btn .btn-arrow {
+    margin-left: var(--space-sm);
+    transition: transform var(--transition-normal);
+}
+
+.continue-btn:hover .btn-arrow {
+    transform: translateX(4px);
+}

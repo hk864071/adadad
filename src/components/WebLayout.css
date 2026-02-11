@@ -1,0 +1,25 @@
+/* Web Layout Styles */
+
+.web-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: var(--bg-primary);
+}
+
+/* Header Online Indicator */
+.header-online {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-md);
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    color: var(--green-primary);
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+}

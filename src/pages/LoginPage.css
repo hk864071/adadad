@@ -1,0 +1,227 @@
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background */
+.login-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #0a0a12 0%, #1a1a2e 50%, #0a0a12 100%);
+    z-index: 0;
+}
+
+.login-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.login-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--purple-primary);
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: floatUp 8s ease-in-out infinite;
+}
+
+.login-particle:nth-child(even) {
+    background: var(--green-primary);
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-100px) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Content */
+.login-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xl);
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Logo */
+.login-logo {
+    text-align: center;
+}
+
+.logo-text {
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    background: linear-gradient(180deg, #fff 0%, var(--purple-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 40px rgba(139, 92, 246, 0.5);
+}
+
+.logo-tagline {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: var(--space-xs);
+}
+
+/* Card */
+.login-card {
+    width: 100%;
+    padding: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.login-title {
+    text-align: center;
+    font-size: var(--text-xl);
+    font-weight: 600;
+}
+
+/* Google Button */
+.google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+    background: white;
+    border: none;
+    border-radius: var(--radius-lg);
+    font-size: var(--text-md);
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.google-btn:hover {
+    background: #f5f5f5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.google-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.google-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Divider */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border-subtle);
+}
+
+.divider span {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+/* Form */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.login-input {
+    padding: var(--space-md) var(--space-lg);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    color: var(--text-primary);
+    font-size: var(--text-md);
+    transition: all var(--transition-fast);
+}
+
+.login-input:focus {
+    outline: none;
+    border-color: var(--purple-primary);
+    background: rgba(139, 92, 246, 0.1);
+}
+
+.login-input::placeholder {
+    color: var(--text-muted);
+}
+
+.submit-btn {
+    margin-top: var(--space-sm);
+    padding: var(--space-md) var(--space-lg);
+}
+
+/* Toggle Mode */
+.toggle-mode {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+.toggle-mode button {
+    background: none;
+    border: none;
+    color: var(--purple-primary);
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.toggle-mode button:hover {
+    text-decoration: underline;
+}
+
+/* Skip Auth */
+.skip-auth-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: var(--text-sm);
+    padding: var(--space-sm);
+    transition: color var(--transition-fast);
+}
+
+.skip-auth-btn:hover {
+    color: var(--purple-primary);
+}

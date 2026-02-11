@@ -1,0 +1,80 @@
+.progress-container {
+    width: 100%;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-xs);
+}
+
+.progress-label {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.progress-percentage {
+    font-size: var(--text-sm);
+    color: var(--purple-light);
+    font-weight: 600;
+}
+
+.progress-track {
+    position: relative;
+    width: 100%;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+/* Sizes */
+.progress-container.small .progress-track {
+    height: 4px;
+}
+
+.progress-container.medium .progress-track {
+    height: 8px;
+}
+
+.progress-container.large .progress-track {
+    height: 12px;
+}
+
+.progress-fill-bar {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow);
+    position: relative;
+}
+
+/* Variants */
+.progress-fill-bar.purple {
+    background: var(--gradient-purple);
+    box-shadow: 0 0 10px var(--purple-glow);
+}
+
+.progress-fill-bar.green {
+    background: linear-gradient(90deg, #16a34a, #22c55e);
+    box-shadow: 0 0 10px var(--green-glow);
+}
+
+.progress-fill-bar.gold {
+    background: linear-gradient(90deg, #d97706, #fbbf24);
+    box-shadow: 0 0 10px var(--gold-glow);
+}
+
+.progress-shimmer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.2) 50%,
+            transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}

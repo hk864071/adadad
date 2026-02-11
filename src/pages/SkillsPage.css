@@ -1,0 +1,225 @@
+/* Skills Page Styles */
+
+.skills-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Header */
+.skills-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-xl);
+}
+
+.skills-title h1 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-xs);
+}
+
+.skills-title p {
+    color: var(--text-muted);
+}
+
+.skills-overview {
+    display: flex;
+    gap: var(--space-xl);
+}
+
+.overview-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-md) var(--space-xl);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+}
+
+.overview-stat .stat-value {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--purple-light);
+}
+
+.overview-stat .stat-label {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+/* Section Headers */
+.section-header {
+    margin-bottom: var(--space-lg);
+}
+
+.section-header h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-xs);
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+}
+
+/* Skills Grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-lg);
+}
+
+.skill-card {
+    display: flex;
+    gap: var(--space-lg);
+    padding: var(--space-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-fast);
+}
+
+.skill-card.unlocked:hover {
+    border-color: var(--purple-primary);
+    transform: translateY(-2px);
+}
+
+.skill-card.locked {
+    opacity: 0.6;
+}
+
+.skill-icon {
+    font-size: 2rem;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-lg);
+    flex-shrink: 0;
+}
+
+.skill-info {
+    flex: 1;
+}
+
+.skill-info h4 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-xs);
+}
+
+.skill-info p {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--space-md);
+}
+
+.skill-level {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.skill-level span {
+    font-size: var(--text-xs);
+    color: var(--purple-light);
+}
+
+.skill-progress {
+    height: 6px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.skill-progress-fill {
+    height: 100%;
+    background: var(--gradient-purple);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-slow);
+}
+
+/* Achievements Grid */
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: var(--space-lg);
+}
+
+.achievement-card {
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-fast);
+}
+
+.achievement-card.unlocked {
+    border-color: rgba(251, 191, 36, 0.3);
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(251, 191, 36, 0.05) 100%);
+}
+
+.achievement-card.unlocked:hover {
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
+}
+
+.achievement-card.locked {
+    opacity: 0.5;
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.achievement-info {
+    flex: 1;
+}
+
+.achievement-info h4 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-xs);
+}
+
+.achievement-info p {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--space-sm);
+}
+
+.achievement-date {
+    font-size: var(--text-xs);
+    color: var(--gold-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .skills-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .skills-overview {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .skills-grid,
+    .achievements-grid {
+        grid-template-columns: 1fr;
+    }
+}

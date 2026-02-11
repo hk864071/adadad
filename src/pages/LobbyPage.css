@@ -1,0 +1,205 @@
+/* Lobby Page - Web Desktop */
+
+.lobby-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Header */
+.lobby-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+}
+
+.lobby-title h1 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-xs);
+}
+
+.lobby-title p {
+    color: var(--text-muted);
+}
+
+.lobby-search {
+    width: 320px;
+}
+
+.lobby-search .input {
+    width: 100%;
+}
+
+/* Category Tabs */
+.category-tabs {
+    display: flex;
+    gap: var(--space-sm);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--border-subtle);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.category-tab {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    background: transparent;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.category-tab:hover {
+    background: rgba(139, 92, 246, 0.1);
+    border-color: var(--purple-primary);
+    color: var(--text-primary);
+}
+
+.category-tab.active {
+    background: var(--purple-soft);
+    border-color: var(--purple-primary);
+    color: var(--purple-light);
+}
+
+.category-emoji {
+    font-size: 1rem;
+}
+
+/* Lobby Stats */
+.lobby-stats {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xl);
+    padding: var(--space-md) var(--space-xl);
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+}
+
+.lobby-stat {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.lobby-stat .stat-value {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--purple-light);
+}
+
+.lobby-stat .stat-label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+}
+
+.lobby-stat.live {
+    margin-left: auto;
+    color: var(--green-primary);
+}
+
+.lobby-stat.live .stat-label {
+    color: var(--green-primary);
+}
+
+/* Room Grid */
+.room-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-xl);
+}
+
+/* Room Card Specific */
+.room-card-thumbnail {
+    height: 140px;
+    background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.room-emoji {
+    font-size: 4rem;
+    opacity: 0.8;
+}
+
+.room-card-difficulty {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+}
+
+.room-card-difficulty.green {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--green-primary);
+}
+
+.room-card-difficulty.gold {
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--gold-primary);
+}
+
+.room-card-difficulty.purple {
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--purple-light);
+}
+
+/* Empty State */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-3xl);
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: var(--space-lg);
+}
+
+.empty-state h3 {
+    margin-bottom: var(--space-sm);
+}
+
+.empty-state p {
+    color: var(--text-muted);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .lobby-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .lobby-search {
+        width: 100%;
+    }
+
+    .lobby-stats {
+        flex-wrap: wrap;
+        gap: var(--space-lg);
+    }
+
+    .lobby-stat.live {
+        margin-left: 0;
+        width: 100%;
+    }
+}
